@@ -1,6 +1,6 @@
 {{define "sign_in.html"}}
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="{{if Contains .Redirect "/en"}}en{{else}}zh-CN{{end}}">
   <head>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -10,7 +10,22 @@
       href="https://opengauss.org/favicon.ico"
       type="image/x-icon"
     />
-    <title>openGauss Summary 2025</title>
+    <title>openGauss Summary 2026</title>
+    <meta property="og:type" content="website" />
+    {{if Contains .Redirect "/en"}}
+    <meta property="og:title" content="openGauss 2026 Annual Report" />
+    <meta
+      property="og:description"
+      content="Your 2026 openGauss Annual Report — code, PRs, and every contribution, remembered by this year."
+    />
+    {{else}}
+    <meta property="og:title" content="openGauss 2026 年度报告" />
+    <meta
+      property="og:description"
+      content="你的 2026 年 openGauss 开源年度报告——代码、PR 与每一次贡献，都被这一年记得。"
+    />
+    {{end}}
+    <meta property="og:image" content="https://summary.opengauss.org/og-image.jpg?v=2" />
     <style>
       * {
         padding: 0;
@@ -19,6 +34,7 @@
 
       body {
         background: #7d32ea;
+        font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
       }
       .wrap .label .info p {
         cursor: pointer;
@@ -43,16 +59,28 @@
       }
 
       .wrap .button {
-        padding: 12px 32px;
+        font-family: inherit;
+        width: 282px;
+        height: 40px;
+        padding: 0;
         font-size: 16px;
         line-height: 24px;
-        border: 0 none;
-        background: #7d32ea;
-        border-radius: 26px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 0.5px solid transparent;
+        border-radius: 100px;
         text-align: center;
         color: #fff;
         font-weight: bold;
         cursor: pointer;
+        background:
+          linear-gradient(94.76deg, #682dce 0%, #9873f0 100%) padding-box,
+          linear-gradient(
+              rgba(221, 236, 255, 0.55),
+              rgba(221, 236, 255, 0.55)
+            )
+            border-box;
       }
 
       .wrap .label {
@@ -69,7 +97,7 @@
         -webkit-appearance: none;
         appearance: none;
         border: 1px solid #999;
-        border-radius: 2px;
+        border-radius: 4px;
         display: inline-block;
         cursor: pointer;
         outline: none;
@@ -99,6 +127,7 @@
 
       .wrap .label a {
         color: #fff;
+        text-decoration: underline;
         display: inline-block;
         cursor: pointer;
       }
@@ -109,8 +138,8 @@
 
       .wrap .not-allowed {
         cursor: not-allowed;
-        color: white;
-        background: #e1abff;
+        color: rgba(255, 255, 255, 0.4);
+        background: #4819a3;
       }
 
       @media (hover: hover) {
@@ -124,21 +153,66 @@
           color: #bd72ff;
         }
       }
-      @media (max-width: 600px) {
+      @media (max-width: 840px) {
         .wrap {
           padding: 0 12px;
           box-sizing: border-box;
           background: url(https://infrastructure-website.obs.cn-north-4.myhuaweicloud.com/summary/img/gauss_h5.jpg)
-            no-repeat left bottom / cover;
+            no-repeat center top / cover;
         }
         .wrap .box {
-          margin-top: 6vh;
+          margin-top: 26vh;
         }
 
         .wrap .label {
           font-size: 14px;
           color: #fff;
           margin-top: 12px;
+          margin-left: auto;
+          margin-right: auto;
+          display: flex;
+          width: fit-content;
+          max-width: min(282px, calc(100% - 48px));
+          text-align: left;
+        }
+
+        .wrap .checkbox {
+          margin: 3px 8px 0 0;
+          flex-shrink: 0;
+        }
+
+        html[lang="en"] .wrap .label {
+          display: block;
+          width: auto;
+          max-width: none;
+          margin-left: 0;
+          margin-right: 0;
+          text-align: center;
+        }
+
+        html[lang="en"] .wrap .checkbox {
+          margin: 0 8px 0 0;
+          vertical-align: middle;
+        }
+
+        html[lang="en"] .wrap .label a {
+          display: inline;
+        }
+
+        .wrap .label .info {
+          display: inline;
+          padding-left: 0;
+        }
+
+        .wrap .label .info p {
+          display: inline;
+        }
+      }
+
+      @media (max-width: 600px) {
+        html[lang="en"] .wrap .label {
+          width: 282px;
+          box-sizing: border-box;
         }
       }
     </style>
@@ -156,11 +230,19 @@
         <div class="label">
           <input class="checkbox" type="checkbox" />
           <div class="info">
-            <p>
+            <p class="lang-zh">
               我已阅读并同意<a href="/agreement_zh.html" target="_blank"
-                >《用户授权协议》</a
+                >《服务协议》</a
               >和社区<a href="https://opengauss.org/zh/privacy/" target="_blank"
-                >《隐私政策》</a
+                >《隐私声明》</a
+              >
+            </p>
+            <p class="lang-en">
+              I have read and agree to the
+              <a href="/agreement_en.html" target="_blank">Service Agreement</a>
+              and the
+              <a href="https://opengauss.org/en/privacy/" target="_blank"
+                >Privacy Statement</a
               >
             </p>
           </div>
@@ -171,22 +253,21 @@
       let labelDom = document.querySelector('.info');
       let checkbox = document.querySelector('.checkbox');
       let btn = document.querySelector('.button');
-      checkbox.addEventListener('click', function () {
-        checkbox.checked
-          ? btn.classList.remove('not-allowed')
-          : btn.classList.add('not-allowed');
-      });
+
+      
+      function syncBtnState() {
+        btn.disabled = !checkbox.checked;
+        btn.classList.toggle('not-allowed', !checkbox.checked);
+      }
+      
+      checkbox.addEventListener('change', syncBtnState);
       labelDom.addEventListener('click', function () {
         checkbox.checked = !checkbox.checked;
-
-        checkbox.checked
-          ? btn.classList.remove('not-allowed')
-          : btn.classList.add('not-allowed');
+        syncBtnState();
       });
+      window.addEventListener('pageshow', syncBtnState);
+      syncBtnState();
 
-      btn.addEventListener('click', function () {
-        checkbox.checked ? '' : event.preventDefault();
-      });
       if (window.location.hash) {
         (function () {
           var inputs = document.getElementsByName('rd');
@@ -201,6 +282,17 @@
           }
         })();
       }
+
+      // 根据中英文显示文案
+      let lang = 'zh-CN';
+      if (window.location.pathname.includes('en')) {
+        document.querySelector('.lang-zh').remove();
+        lang = 'en';
+      } else {
+        document.querySelector('.lang-en').remove();
+        lang = 'zh-CN';
+      }
+      document.documentElement.setAttribute('lang', lang);
     </script>
   </body>
 </html>

@@ -5,7 +5,11 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MindSpore Summary 2025</title>
+    <title>MindSpore Summary 2026</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="MindSpore 2026 年度报告" />
+    <meta property="og:description" content="你的 2026 年 MindSpore 开源年度报告——代码、PR 与每一次贡献，都被这一年记得。" />
+    <meta property="og:image" content="https://summary.mindspore.cn/og-image.jpg?v=2" />
     <style>
       * {
         padding: 0;
@@ -14,6 +18,7 @@
 
       body {
         background: #0d8dff;
+        font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
       }
 
       .wrap {
@@ -35,20 +40,31 @@
       }
 
       .wrap .button {
-        padding: 12px 32px;
+        font-family: inherit;
+        width: 282px;
+        height: 40px;
+        padding: 0;
         font-size: 16px;
         line-height: 24px;
-        border: 0 none;
-        background: #5c87ff;
-        border-radius: 26px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid transparent;
+        border-radius: 45px;
         text-align: center;
         color: #fff;
         font-weight: bold;
         cursor: pointer;
+        backdrop-filter: blur(26px);
+        background:
+          linear-gradient(129.87deg, #38cdff 0%, #698ffd 100%) padding-box,
+          linear-gradient(144.3deg, #ddecff96 0%, #a9c7ec7a 100%) border-box;
       }
 
       .wrap .button:hover {
-        background: #85a7ff;
+        background:
+          linear-gradient(129.87deg, #32b8e5 0%, #5e80e3 100%) padding-box,
+          linear-gradient(144.3deg, #ddecff96 0%, #a9c7ec7a 100%) border-box;
       }
 
       .checkbox {
@@ -57,7 +73,7 @@
         -webkit-appearance: none;
         appearance: none;
         border: 1px solid #999;
-        border-radius: 2px;
+        border-radius: 4px;
         display: inline-block;
         cursor: pointer;
         outline: none;
@@ -92,17 +108,17 @@
         background: #85a7ff;
       }
 
-      .wrap .label {
-        font-size: 14px;
-        color: #fff;
-        margin-top: 30px;
-        display: flex;
-        align-items: center;
-        text-shadow: 0 2px 1px rgba(5, 0, 33, 0.3);
-      }
+        .wrap .label {
+          font-size: 14px;
+          color: #fff;
+          margin-top: 30px;
+          display: flex;
+          text-shadow: 0 2px 1px rgba(5, 0, 33, 0.3);
+        }
 
       .wrap .label a {
         color: #fff;
+        text-decoration: underline;
         display: inline-block;
         cursor: pointer;
       }
@@ -117,28 +133,48 @@
       .wrap .not-allowed {
         cursor: not-allowed;
         color: white;
-        background: #adc6ff;
+        background: #003e8c;
       }
 
       .wrap .not-allowed:hover {
-        background: #adc6ff;
+        background: #003e8c;
       }
 
-      @media (max-width: 768px) {
+      @media (max-width: 840px) {
         .wrap {
           padding: 0 32px;
           box-sizing: border-box;
           background: url(https://infrastructure-website.obs.cn-north-4.myhuaweicloud.com/summary/img/mindspore_h5.jpg)
-            no-repeat left bottom / cover;
+            no-repeat center top / cover;
         }
         .wrap .box {
-          margin-top: 6vh;
+          margin-top: 26vh;
         }
 
         .wrap .label {
           font-size: 14px;
           color: #fff;
           margin-top: 12px;
+          margin-left: auto;
+          margin-right: auto;
+          display: flex;
+          width: fit-content;
+          max-width: min(282px, calc(100% - 48px));
+          text-align: left;
+        }
+
+        .wrap .checkbox {
+          margin: 3px 8px 0 0;
+          flex-shrink: 0;
+        }
+
+        .wrap .label .info {
+          display: inline;
+          padding-left: 0;
+        }
+
+        .wrap .label .info p {
+          display: inline;
         }
       }
     </style>
@@ -158,10 +194,10 @@
           <div class="info">
             <p>
               I have read and agree to the
-              <a href="/agreement_en.html" target="_blank">User Agreement</a>
+              <a href="/agreement_en.html" target="_blank">Service Agreement</a>
               and the
               <a href="https://www.mindspore.cn/privacy/en" target="_blank"
-                >Privacy Policy</a
+                >Privacy Statement</a
               >
             </p>
           </div>
@@ -171,14 +207,17 @@
     <script>
       let checkbox = document.querySelector('.checkbox');
       let btn = document.querySelector('.button');
-      checkbox.addEventListener('click', function () {
-        checkbox.checked
-          ? btn.classList.remove('not-allowed')
-          : btn.classList.add('not-allowed');
-      });
-      btn.addEventListener('click', function () {
-        checkbox.checked ? '' : event.preventDefault();
-      });
+
+      
+      function syncBtnState() {
+        btn.disabled = !checkbox.checked;
+        btn.classList.toggle('not-allowed', !checkbox.checked);
+      }
+      
+      checkbox.addEventListener('change', syncBtnState);
+      window.addEventListener('pageshow', syncBtnState);
+      syncBtnState();
+
       if (window.location.hash) {
         (function () {
           var inputs = document.getElementsByName('rd');
