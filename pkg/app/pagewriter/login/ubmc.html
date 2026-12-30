@@ -10,7 +10,15 @@
       href="https://www.openubmc.cn/favicon.ico"
       type="image/x-icon"
     />
-    <title>openUBMC Summary 2025</title>
+    <title>openUBMC Summary 2026</title>
+    <meta name="description" content="openUBMC Summary 2026" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="openUBMC 2026 年度贡献报告" />
+    <meta
+      property="og:description"
+      content="2026 年，你在「openUBMC」的每个足迹，都值得被记录"
+    />
+    <meta property="og:image" content="https://summary.openubmc.cn/og-image.jpg?v=3" />
     <style>
       * {
         padding: 0;
@@ -19,6 +27,7 @@
 
       body {
         background: #418cff;
+        font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
       }
       .wrap .label .info p {
         cursor: pointer;
@@ -36,23 +45,35 @@
       }
 
       .wrap .box {
-        margin-top: 30vh;
+        margin-top: 40vh;
         display: flex;
         align-items: center;
         flex-direction: column;
       }
 
       .wrap .button {
-        padding: 12px 32px;
+        font-family: inherit;
+        width: 282px;
+        height: 40px;
+        padding: 0;
         font-size: 16px;
         line-height: 24px;
-        border: 0 none;
-        background: #418cff;
-        border-radius: 26px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 0.5px solid transparent;
+        border-radius: 100px;
         text-align: center;
         color: #fff;
         font-weight: bold;
         cursor: pointer;
+        background:
+          linear-gradient(#2d8fff, #2d8fff) padding-box,
+          linear-gradient(
+              rgba(221, 236, 255, 0.55),
+              rgba(221, 236, 255, 0.55)
+            )
+            border-box;
       }
 
       .wrap .label {
@@ -69,7 +90,7 @@
         -webkit-appearance: none;
         appearance: none;
         border: 1px solid #999;
-        border-radius: 2px;
+        border-radius: 4px;
         display: inline-block;
         cursor: pointer;
         outline: none;
@@ -99,6 +120,7 @@
 
       .wrap .label a {
         color: #fff;
+        text-decoration: underline;
         display: inline-block;
         cursor: pointer;
       }
@@ -109,8 +131,12 @@
 
       .wrap .not-allowed {
         cursor: not-allowed;
-        color: white;
-        background: #99c6fa;
+        color: rgba(255, 255, 255, 0.4);
+        background: #063770;
+      }
+
+      .wrap button {
+        margin-top: 32px;
       }
 
       @media (hover: hover) {
@@ -124,21 +150,45 @@
           color: #4596f4;
         }
       }
-      @media (max-width: 600px) {
+      @media (max-width: 840px) {
         .wrap {
           padding: 0 12px;
           box-sizing: border-box;
           background: url(https://infrastructure-website.obs.cn-north-4.myhuaweicloud.com/summary/img/ubmc_h5.jpg)
-            no-repeat left bottom / cover;
+            no-repeat center top / cover;
         }
         .wrap .box {
-          margin-top: 6vh;
+          margin-top: 26vh;
         }
 
         .wrap .label {
           font-size: 14px;
           color: #fff;
           margin-top: 12px;
+          margin-left: auto;
+          margin-right: auto;
+          display: flex;
+          width: fit-content;
+          max-width: min(282px, calc(100% - 48px));
+          text-align: left;
+        }
+
+        .wrap .checkbox {
+          margin: 3px 8px 0 0;
+          flex-shrink: 0;
+        }
+
+        .wrap button {
+          margin-top: 0;
+        }
+
+        .wrap .label .info {
+          display: inline;
+          padding-left: 0;
+        }
+
+        .wrap .label .info p {
+          display: inline;
         }
       }
     </style>
@@ -158,9 +208,9 @@
           <div class="info">
             <p>
               我已阅读并同意<a href="/agreement_zh.html" target="_blank"
-                >《用户授权协议》</a
+                >《服务协议》</a
               >和社区<a href="https://www.openubmc.cn/privacy" target="_blank"
-                >《隐私政策》</a
+                >《隐私声明》</a
               >
             </p>
           </div>
@@ -171,22 +221,21 @@
       let labelDom = document.querySelector('.info');
       let checkbox = document.querySelector('.checkbox');
       let btn = document.querySelector('.button');
-      checkbox.addEventListener('click', function () {
-        checkbox.checked
-          ? btn.classList.remove('not-allowed')
-          : btn.classList.add('not-allowed');
-      });
+
+      
+      function syncBtnState() {
+        btn.disabled = !checkbox.checked;
+        btn.classList.toggle('not-allowed', !checkbox.checked);
+      }
+      
+      checkbox.addEventListener('change', syncBtnState);
       labelDom.addEventListener('click', function () {
         checkbox.checked = !checkbox.checked;
-
-        checkbox.checked
-          ? btn.classList.remove('not-allowed')
-          : btn.classList.add('not-allowed');
+        syncBtnState();
       });
+      window.addEventListener('pageshow', syncBtnState);
+      syncBtnState();
 
-      btn.addEventListener('click', function () {
-        checkbox.checked ? '' : event.preventDefault();
-      });
       if (window.location.hash) {
         (function () {
           var inputs = document.getElementsByName('rd');
